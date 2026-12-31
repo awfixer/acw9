@@ -17,6 +17,14 @@
         "type": "local",
         "command": ["playwright-mcp", "--headless", "--isolated"],
         "enabled": true
+      },
+      "fingerpring": {
+        "type": "remote",
+        "url": "https://mcp.fpjs.io/mcp"
+      },
+      "clerk": {
+        "type": "remote",
+        "url": "https://mcp.clerk.com/mcp"
       }
     }
   }

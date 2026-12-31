@@ -15,6 +15,9 @@
     "check": "bun check --no-script"
   },
   "dependencies": {
+    "@clerk/nextjs": "7.15.3",
+    "@clerk/ui": "1.48.0",
+    "@fingerprint/react": "3.3.0",
     "@workspace/ui": "workspace:*",
     "lucide-react": "1.96.0",
     "next": "16.5.3",

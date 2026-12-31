@@ -51,6 +51,22 @@ vi.mock("next-themes", () => ({
   useTheme: () => ({ resolvedTheme: "dark", setTheme: mocks.setTheme }),
 }))
 
+vi.mock("./lazy-auth-controls", () => {
+  function MockAuthControls({ onNavigate }: { onNavigate: () => void }) {
+    return (
+      <>
+        <button type="button" onClick={onNavigate}>
+          Sign in
+        </button>
+        <button type="button" onClick={onNavigate}>
+          Sign up
+        </button>
+      </>
+    )
+  }
+  return { LazyAuthControls: MockAuthControls }
+})
+
 beforeAll(() => {
   if (typeof HTMLDialogElement.prototype.showModal !== "function") {
     HTMLDialogElement.prototype.showModal = showModalStub
@@ -87,21 +103,26 @@ afterEach(() => {
 })
 
 describe("<Nav />", () => {
-  test("opens the drawer with auth links and no axe violations", async () => {
+  test("opens the drawer with auth controls and no axe violations", async () => {
     const { container } = render(<Nav />)
     fireEvent.click(screen.getByRole("button", { name: "Open menu — Home" }))
-    expect(
-      screen.getByRole("link", { name: "Sign in" }).getAttribute("href"),
-    ).toBe("/login")
-    expect(
-      screen.getByRole("link", { name: "Sign up" }).getAttribute("href"),
-    ).toBe("/signup")
+    expect(await screen.findByRole("button", { name: "Sign in" })).toBeDefined()
+    expect(await screen.findByRole("button", { name: "Sign up" })).toBeDefined()
     expect(
       screen
         .getByRole("link", { name: "1. Home" })
         .getAttribute("aria-current"),
     ).toBe("page")
     await expectNoAxeViolations(container)
+  })
+
+  test("closes the drawer when an auth control navigates", async () => {
+    render(<Nav />)
+    fireEvent.click(screen.getByRole("button", { name: "Open menu — Home" }))
+    const dialog = document.querySelector("#site-nav-dialog")
+    expect(dialog?.hasAttribute("open")).toBe(true)
+    fireEvent.click(await screen.findByRole("button", { name: "Sign in" }))
+    expect(dialog?.hasAttribute("open")).toBe(false)
   })
 
   test("moves focus into the info pane and restores it on close", () => {

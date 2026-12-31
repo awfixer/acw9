@@ -6,7 +6,7 @@ import { Geist, Geist_Mono } from "next/font/google"
 import "@workspace/ui/globals.css"
 import "./theme-transition.css"
 import Nav from "@/components/nav"
-import { ThemeProvider } from "@/components/theme-provider"
+import { Providers } from "@/components/providers"
 import { cn } from "@workspace/ui/lib/utils"
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
@@ -43,10 +43,10 @@ export default function RootLayout({
       )}
     >
       <body>
-        <ThemeProvider>
+        <Providers>
           <Nav />
           <main>{children}</main>
-        </ThemeProvider>
+        </Providers>
         {onVercel ? (
           <>
             <Analytics />

@@ -17,7 +17,7 @@ import { flushSync } from "react-dom"
 
 import { cn } from "@workspace/ui/lib/utils"
 
-import { dashHref, loginHref, siteHref, signupHref } from "@/lib/hosts"
+import { dashHref, siteHref } from "@/lib/hosts"
 import {
   dashNavItemForPath,
   dashNavItems,
@@ -30,6 +30,7 @@ import {
   type NavItem,
 } from "@/lib/nav"
 
+import { LazyAuthControls } from "./lazy-auth-controls"
 import styles from "./nav.module.css"
 
 const subscribeToNothing = () => () => {}
@@ -54,14 +55,6 @@ function useHostname(): string {
     subscribeToNothing,
     () => window.location.hostname,
     () => "acw.rest",
-  )
-}
-
-function useCurrentHref(): string {
-  return useSyncExternalStore(
-    subscribeToNothing,
-    () => window.location.href,
-    () => "",
   )
 }
 
@@ -157,7 +150,6 @@ export default function Nav({
   const pathname = usePathname()
   const router = useRouter()
   const { resolvedTheme, setTheme } = useTheme()
-  const currentHref = useCurrentHref()
   const hostname = useHostname()
 
   const items = isDash ? dashNavItems : navItems
@@ -167,13 +159,6 @@ export default function Nav({
   const toolbarTitle = isDash
     ? dashTitleForPath(pathname)
     : navTitleForPath(pathname)
-  const authRedirect =
-    !currentHref ||
-    pathname === "/" ||
-    pathname === "/login" ||
-    pathname === "/signup"
-      ? undefined
-      : currentHref
 
   const [panel, setPanel] = useState<"menu" | "info">("menu")
   const [drawerOpen, setDrawerOpen] = useState(false)
@@ -643,22 +628,11 @@ export default function Nav({
                     )}
                   </>
                 ) : (
-                  <>
-                    <a
-                      href={loginHref(authRedirect, hostname)}
-                      className={styles.caps}
-                      onClick={closeDrawer}
-                    >
-                      Sign in
-                    </a>
-                    <a
-                      href={signupHref(authRedirect, hostname)}
-                      className={cn(styles.drawerAuthPrimary, styles.caps)}
-                      onClick={closeDrawer}
-                    >
-                      Sign up
-                    </a>
-                  </>
+                  <LazyAuthControls
+                    isDash={isDash}
+                    hostname={hostname}
+                    onNavigate={closeDrawer}
+                  />
                 )}
               </div>
 

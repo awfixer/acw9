@@ -18,6 +18,8 @@ Upgrade reminders are disabled in `apps/web/next.config.ts` (`experimental.agent
 - Do not write code for something the browser already provides.
 - Any shadcn/ui components we install must be reviewed and, where possible, aligned with our browser-API-first approach. Every UI/SDK component we build must be reviewed for the same problem: prefer what the browser already provides over reimplementing it.
 - BotID is configured for `POST /api/*` in `apps/web/instrumentation-client.ts` and verified with `checkBotId()` in `apps/web/app/api/botid/route.ts`. Any server handler that calls `checkBotId()` must be listed in the client `protect` array. Vercel routes BotID challenge and detection requests automatically, so do not add `withBotId` to `apps/web/next.config.ts`.
+- Fingerprint device identification uses `@fingerprint/react`, initialized once by `FingerprintClientProvider` in `apps/web/app/layout.tsx` (region `us`, custom endpoint `https://9.acw.rest`, overridable via `NEXT_PUBLIC_FINGERPRINT_PUBLIC_API_KEY` and `NEXT_PUBLIC_FINGERPRINT_ENDPOINTS`). The CSP in `apps/web/next.config.ts` must keep `https://9.acw.rest` in `script-src`/`connect-src` and `worker-src blob:`.
+- Clerk authentication uses `@clerk/nextjs` with `clerkMiddleware()` in `apps/web/proxy.ts`. Auth controls and `/sign-in`/`/sign-up` pages use `AppClerkProvider` from `apps/web/components/clerk-provider.tsx` (shadcn theme from `@clerk/ui`) so Clerk's client SDK loads only on those auth surfaces. Never expose `CLERK_SECRET_KEY` to client code; the CSP in `apps/web/next.config.ts` must keep Clerk's frontend and protection hosts allowed.
 
 we do not take shortcuts here, do the work or do nothing
 

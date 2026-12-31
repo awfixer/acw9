@@ -3,12 +3,24 @@ import { defineConfig } from "vitest/config"
 
 export default defineConfig({
   resolve: {
-    alias: {
-      "@": fileURLToPath(new URL("./apps/web", import.meta.url)),
-      "@workspace/ui": fileURLToPath(
-        new URL("./packages/ui/src", import.meta.url),
-      ),
-    },
+    alias: [
+      {
+        find: "@workspace/ui/globals.css",
+        replacement: fileURLToPath(
+          new URL("./packages/ui/src/styles/globals.css", import.meta.url),
+        ),
+      },
+      {
+        find: "@workspace/ui",
+        replacement: fileURLToPath(
+          new URL("./packages/ui/src", import.meta.url),
+        ),
+      },
+      {
+        find: "@",
+        replacement: fileURLToPath(new URL("./apps/web", import.meta.url)),
+      },
+    ],
   },
   test: {
     environment: "node",
