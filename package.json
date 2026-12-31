@@ -30,7 +30,7 @@
     "jsdom": "31.3.0",
     "lighthouse": "13.9.1",
     "playwright-core": "1.66.1",
-    "turbo": "2.11.18",
+    "turbo": "2.11.19",
     "vitest": "5.1.2"
   },
   "overrides": {
