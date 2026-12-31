@@ -48,12 +48,13 @@ describe("next.config security headers", () => {
     expect(directives.get("worker-src")).toEqual(["'self'", "blob:"])
   })
 
-  test("allows Clerk's frontend and protection hosts", async () => {
+  test("allows Clerk's development, production, and protection hosts", async () => {
     const directives = parseDirectives(await loadCsp())
 
     expect(directives.get("script-src")).toEqual(
       expect.arrayContaining([
         "https://*.clerk.accounts.dev",
+        "https://clerk.acw.rest",
         "https://challenges.cloudflare.com",
         "https://*.protect.clerk.com",
       ]),
@@ -61,6 +62,7 @@ describe("next.config security headers", () => {
     expect(directives.get("connect-src")).toEqual(
       expect.arrayContaining([
         "https://*.clerk.accounts.dev",
+        "https://clerk.acw.rest",
         "https://clerk-telemetry.com",
         "https://*.clerk-telemetry.com",
         "https://*.protect.clerk.com:*",
