@@ -1,0 +1,54 @@
+[fmt]
+printWidth = 80
+tabWidth = 2
+useTabs = false
+semi = false
+singleQuote = false
+trailingComma = "es5"
+endOfLine = "lf"
+ignorePatterns = [
+  "dist/",
+  "node_modules/",
+  ".next/",
+  ".turbo/",
+  "coverage/",
+  "pnpm-lock.yaml",
+  ".pnpm-store/",
+]
+
+[fmt.sortTailwindcss]
+stylesheet = "packages/ui/src/styles/globals.css"
+functions = ["cn", "cva"]
+
+[lint]
+ignorePatterns = [
+  "dist/**",
+  ".next/**",
+  "out/**",
+  "build/**",
+  "coverage/**",
+  "next-env.d.ts",
+]
+
+[lint.rules]
+"nextjs/google-font-display" = "warn"
+"nextjs/google-font-preconnect" = "warn"
+"nextjs/next-script-for-ga" = "warn"
+"nextjs/no-async-client-component" = "warn"
+"nextjs/no-before-interactive-script-outside-document" = "warn"
+"nextjs/no-css-tags" = "warn"
+"nextjs/no-head-element" = "warn"
+"nextjs/no-html-link-for-pages" = "warn"
+"nextjs/no-img-element" = "warn"
+"nextjs/no-page-custom-font" = "warn"
+"nextjs/no-styled-jsx-in-document" = "warn"
+"nextjs/no-sync-scripts" = "warn"
+"nextjs/no-title-in-document-head" = "warn"
+"nextjs/no-typos" = "warn"
+"nextjs/no-unwanted-polyfillio" = "warn"
+"nextjs/inline-script-id" = "warn"
+"nextjs/no-assign-module-variable" = "warn"
+"nextjs/no-document-import-in-page" = "warn"
+"nextjs/no-duplicate-head" = "warn"
+"nextjs/no-head-import-in-document" = "warn"
+"nextjs/no-script-component-in-head" = "warn"

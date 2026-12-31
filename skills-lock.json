@@ -1,0 +1,138 @@
+{
+  "skills": {
+    "chat": {
+      "commit": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "computedHash": "6b32e424feea679927ef47d22dcb3755ea845d30274320f6338a82c143e938a7",
+      "skillPath": "skills/chat/SKILL.md",
+      "source": "vercel-labs/json-render",
+      "sourceType": "github"
+    },
+    "codegen": {
+      "commit": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "computedHash": "1a362cdea9ba96d5e2f998bfbf8a22f0fe8bc6ee55633ff66a814c646fc2e8ff",
+      "skillPath": "skills/codegen/SKILL.md",
+      "source": "vercel-labs/json-render",
+      "sourceType": "github"
+    },
+    "core": {
+      "commit": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "computedHash": "42833614761a090733c90ab8af91f5522876c1605a91f42001695e964b3ed46a",
+      "skillPath": "skills/core/SKILL.md",
+      "source": "vercel-labs/json-render",
+      "sourceType": "github"
+    },
+    "devtools": {
+      "commit": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "computedHash": "cd960b647e1035a60685f24a15486c7bf707eea18c3f38d0ec56882faf644b85",
+      "skillPath": "skills/devtools/SKILL.md",
+      "source": "vercel-labs/json-render",
+      "sourceType": "github"
+    },
+    "devtools-react": {
+      "commit": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "computedHash": "b2c4041dee75da31c6922d4d4161b7ac1a74aa6ca7f7ff51435782ff5aab763b",
+      "skillPath": "skills/devtools-react/SKILL.md",
+      "source": "vercel-labs/json-render",
+      "sourceType": "github"
+    },
+    "directives": {
+      "commit": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "computedHash": "7659c805d1e2aa2d151745039afd15aa068305a2a7d00d1124ebee510f128ef1",
+      "skillPath": "skills/directives/SKILL.md",
+      "source": "vercel-labs/json-render",
+      "sourceType": "github"
+    },
+    "flags-sdk": {
+      "commit": "35b127117f692714f05fa425a50666b8324b7ef8",
+      "computedHash": "18ad7a812d57375239ed6d69dd2bfd0f7cdab77f49ed1ec00baca6c4761d8099",
+      "skillPath": "skills/flags-sdk/SKILL.md",
+      "source": "vercel/flags",
+      "sourceType": "github"
+    },
+    "image": {
+      "commit": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "computedHash": "0ddefc3fdaf93215c21f67601106c512f057733c50342c2082c620eb26de0317",
+      "skillPath": "skills/image/SKILL.md",
+      "source": "vercel-labs/json-render",
+      "sourceType": "github"
+    },
+    "json-render-shadcn": {
+      "commit": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "computedHash": "2472bfbd601954bde5ffda55c587eb3e858cb0d1d7b031ee8e13f5acb4a12afb",
+      "skillPath": "skills/json-render-shadcn/SKILL.md",
+      "source": "vercel-labs/json-render",
+      "sourceType": "github"
+    },
+    "next": {
+      "commit": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "computedHash": "dbd437892759a5d133aa684099a4e194874255c641403e232ace966013e76ed7",
+      "skillPath": "skills/next/SKILL.md",
+      "source": "vercel-labs/json-render",
+      "sourceType": "github"
+    },
+    "react": {
+      "commit": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "computedHash": "ff241b4609d524ba45bc9649668e516aeb9f94fbe67e1867c2f5c79f5057da9e",
+      "skillPath": "skills/react/SKILL.md",
+      "source": "vercel-labs/json-render",
+      "sourceType": "github"
+    },
+    "react-email": {
+      "commit": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "computedHash": "b2bb537509738690f2f7a2dacd8825e94f88697e48f62875d53fea8111909b72",
+      "skillPath": "skills/react-email/SKILL.md",
+      "source": "vercel-labs/json-render",
+      "sourceType": "github"
+    },
+    "react-pdf": {
+      "commit": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "computedHash": "fccdd60efd6eb0eebd4a825c8b0a8580172e4815c9b97242735903e016d260e7",
+      "skillPath": "skills/react-pdf/SKILL.md",
+      "source": "vercel-labs/json-render",
+      "sourceType": "github"
+    },
+    "react-three-fiber": {
+      "commit": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "computedHash": "3cfdae1ac1e20aae5527938e8b56bad1fc6b39198e19d095d090afcaebebb469",
+      "skillPath": "skills/react-three-fiber/SKILL.md",
+      "source": "vercel-labs/json-render",
+      "sourceType": "github"
+    },
+    "setup": {
+      "commit": "d0272e2d4159abf9931677a24d443ba5613a6ca3",
+      "computedHash": "991e6f603f4b0eed6cb3c71f7852e398a10532d94cef40071fca21080cc35119",
+      "skillPath": "skills/setup/SKILL.md",
+      "source": "vercel/ci",
+      "sourceType": "github"
+    },
+    "skill-creator": {
+      "commit": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "computedHash": "5f2e0eaf04da49c61a0eb35f3e1584a5a67555d330f6fa4bdd62bd887310068a",
+      "skillPath": "skills/skill-creator/SKILL.md",
+      "source": "vercel-labs/json-render",
+      "sourceType": "github"
+    },
+    "ui-sdk": {
+      "commit": "15e4f4b19f7c0f1efaa51ce092f0d967758267c9",
+      "computedHash": "68067a014d29174e27b80de46e3525dae8c5c9930a33d70b1a6aa9b6ddd50abd",
+      "skillPath": "packages/core/skills/ui-sdk/SKILL.md",
+      "source": "vercel-labs/ui",
+      "sourceType": "github"
+    },
+    "vercel-flags": {
+      "commit": "35b127117f692714f05fa425a50666b8324b7ef8",
+      "computedHash": "9d2c9db68dbea71cbacd870d2e0bf72a167b96fa60b05faad6cb48be90e5c314",
+      "skillPath": "skills/vercel-flags/SKILL.md",
+      "source": "vercel/flags",
+      "sourceType": "github"
+    },
+    "zustand": {
+      "commit": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "computedHash": "6b1deab59a4a45305616d30f9e27e6817631e560b493e14c335161e56a3b1d71",
+      "skillPath": "skills/zustand/SKILL.md",
+      "source": "vercel-labs/json-render",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

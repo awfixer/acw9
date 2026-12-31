@@ -1,0 +1,58 @@
+{
+  "name": "acw9",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "build": "turbo build",
+    "dev": "turbo dev",
+    "lint": "bun lint",
+    "format": "bun fmt",
+    "check": "bun check .",
+    "typecheck": "turbo typecheck"
+  },
+  "devDependencies": {
+    "turbo": "2.11.18"
+  },
+  "packageManager": "bun@1.5.0",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "dependencies": {
+    "@emotion/css": "11.13.5",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/react": "0.1.0-beta.26",
+    "@vercel/analytics": "2.0.1",
+    "@vercel/blob": "3.0.1",
+    "@vercel/build-utils": "15.17.0",
+    "@vercel/container": "39.1.0",
+    "@vercel/error-utils": "2.2.6",
+    "@vercel/fetch": "7.0.0",
+    "@vercel/functions": "4.0.9",
+    "@vercel/nft": "1.11.23",
+    "@vercel/og": "1.4.0",
+    "@vercel/oidc": "6.0.9",
+    "@vercel/otel": "2.3.0",
+    "@vercel/queue": "0.12.1",
+    "@vercel/routing-utils": "6.6.6",
+    "@vercel/sandbox": "5.4.1",
+    "@vercel/speed-insights": "2.1.1",
+    "ai": "7.1.23",
+    "async-sema": "3.1.1",
+    "botid": "1.5.17",
+    "flags": "4.7.0",
+    "gsap": "3.15.1",
+    "mixpart": "0.0.7",
+    "resend": "6.51.2",
+    "run": "3.0.0",
+    "sandbox": "5.4.1",
+    "satori": "0.67.2",
+    "streamdown": "2.8.4",
+    "three": "0.188.0",
+    "workflow": "5.13.2",
+    "zustand": "5.1.1"
+  }
+}
