@@ -17,6 +17,7 @@ Upgrade reminders are disabled in `apps/web/next.config.ts` (`experimental.agent
 - This website is built on Vercel. We are on the free plan right now and will upgrade to Pro. What Vercel provides we shall use — prefer Vercel's platform features and services over building our own equivalents.
 - Do not write code for something the browser already provides.
 - Any shadcn/ui components we install must be reviewed and, where possible, aligned with our browser-API-first approach. Every UI/SDK component we build must be reviewed for the same problem: prefer what the browser already provides over reimplementing it.
+- BotID is configured for `POST /api/*` in `apps/web/instrumentation-client.ts` and verified with `checkBotId()` in `apps/web/app/api/botid/route.ts`. Any server handler that calls `checkBotId()` must be listed in the client `protect` array. Vercel routes BotID challenge and detection requests automatically, so do not add `withBotId` to `apps/web/next.config.ts`.
 
 we do not take shortcuts here, do the work or do nothing
 
