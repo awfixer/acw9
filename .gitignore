@@ -43,3 +43,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# testing output
+coverage
+
+# Audit output
+audit-results/
+
+# Playwright MCP scratch
+.playwright-mcp/
+
+# Parrot mutation cache
+.parrot/

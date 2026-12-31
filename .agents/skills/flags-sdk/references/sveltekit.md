@@ -269,7 +269,7 @@ import { computeInternalRoute } from "$lib/precomputed-flags"
 export async function GET({ url, request }) {
   const destination = await computeInternalRoute(
     url.searchParams.get("pathname")!,
-    request
+    request,
   )
   return text(destination)
 }
@@ -289,7 +289,7 @@ export default async function middleware(request: Request) {
   const { url, denormalize } = normalizeUrl(request.url)
   if (url.pathname === "/pricing") {
     return rewrite(
-      denormalize(await computeInternalRoute(url.pathname, request))
+      denormalize(await computeInternalRoute(url.pathname, request)),
     )
   }
 }

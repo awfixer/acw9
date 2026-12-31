@@ -8,6 +8,15 @@
       "logo": {
         "type": "remote",
         "url": "https://mcp.logo.dev/mcp"
+      },
+      "firecrawl": {
+        "type": "remote",
+        "url": "https://mcp.firecrawl.dev/v2/mcp-oauth"
+      },
+      "playwright": {
+        "type": "local",
+        "command": ["playwright-mcp", "--headless", "--isolated"],
+        "enabled": true
       }
     }
   }

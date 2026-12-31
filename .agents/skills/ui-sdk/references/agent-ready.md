@@ -88,12 +88,12 @@ test("an agent can find and change every setting", async () => {
       (entry) =>
         !entry.offPage &&
         entry.component !== "more" &&
-        entry.component !== "closed"
+        entry.component !== "closed",
     )
   for (const entry of components) {
     expect(
       entry.label,
-      `${entry.component} ${entry.ref} has no name`
+      `${entry.component} ${entry.ref} has no name`,
     ).toBeTruthy()
   }
   const labels = components.map((entry) => entry.label)
@@ -109,7 +109,7 @@ test("an agent can find and change every setting", async () => {
   })
   expect(result.ok, result.error?.message).toBe(true)
   expect(screen.getByLabelText<HTMLInputElement>("Project name").value).toBe(
-    "Atlas"
+    "Atlas",
   )
 })
 ```

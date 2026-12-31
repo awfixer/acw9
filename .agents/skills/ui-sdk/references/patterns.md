@@ -71,7 +71,7 @@ context.onDestroy(
     if (items === derivedFrom.items && value === derivedFrom.value) return
     derivedFrom = { items, value }
     store.set(split(items, value))
-  })
+  }),
 )
 ```
 
@@ -91,7 +91,7 @@ const selection = createSelection<Options, State, "selected", SelectionReason>(
     order: () => store.get().ids,
     multiple: () => true,
     selectable: (id) => !itemById(id)?.disabled,
-  }
+  },
 )
 ```
 
@@ -122,7 +122,7 @@ if (isTypeaheadKey(event) && (event.key !== " " || typeahead.active())) {
   const index = typeahead(
     event.key,
     items.map((item) => labelOf(item.el)),
-    items.findIndex((item) => item.el === el)
+    items.findIndex((item) => item.el === el),
   )
   if (index !== -1) {
     event.preventDefault()

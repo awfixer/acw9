@@ -1,0 +1,25 @@
+/* Theme reveal grows from the square toggle that was pressed. The
+ * coordinates are read by the ::view-transition-new(root) clip-path below. */
+:root.is-nav-theme-transition::view-transition-old(root),
+:root.is-nav-theme-transition::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+:root.is-nav-theme-transition::view-transition-old(root) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root.is-nav-theme-transition::view-transition-new(root) {
+    animation: nav-theme-reveal 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+
+@keyframes nav-theme-reveal {
+  from {
+    clip-path: circle(0 at var(--vt-x, 50vw) var(--vt-y, 50vh));
+  }
+  to {
+    clip-path: circle(150vmax at var(--vt-x, 50vw) var(--vt-y, 50vh));
+  }
+}

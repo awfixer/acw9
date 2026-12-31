@@ -7,10 +7,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "bun lint",
-    "format": "bun fmt",
-    "typecheck": "bun check",
-    "check": "bun check"
+    "lint": "bun lint --no-script",
+    "format": "bun fmt --no-script",
+    "fmt": "bun fmt --no-script",
+    "fmt:check": "bun fmt --check --no-script",
+    "typecheck": "bun check --no-script",
+    "check": "bun check --no-script"
   },
   "dependencies": {
     "@workspace/ui": "workspace:*",

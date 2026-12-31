@@ -1,0 +1,5 @@
+# Parrot mutation testing (https://github.com/ghassan-gaidi/parrot).
+# Runs against the Vitest suite configured in vitest.config.ts.
+fail_on = "findings"
+cache = true
+test_selection = true

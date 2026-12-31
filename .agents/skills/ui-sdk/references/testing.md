@@ -28,7 +28,7 @@ export default mergeConfig(
       setupFiles: ["./src/test/setup.ts"],
       css: false,
     },
-  })
+  }),
 )
 ```
 
@@ -79,7 +79,7 @@ test("arrows move between steps and Enter opens one", async () => {
   const view = mount(
     stepper,
     {},
-    `<root><step value="a">A</step><step value="b">B</step></root>`
+    `<root><step value="a">A</step><step value="b">B</step></root>`,
   )
   try {
     await view.keys("Tab", "ArrowRight", "Enter")
@@ -98,7 +98,7 @@ test("renders on the server and works in both directions", async () => {
   await checkDirection(
     stepper,
     {},
-    `<root><step value="a">A</step><step value="b">B</step></root>`
+    `<root><step value="a">A</step><step value="b">B</step></root>`,
   )
 })
 ```
@@ -136,7 +136,7 @@ globalThis.ResizeObserver ??= class {
 document.head.append(
   Object.assign(document.createElement("style"), {
     textContent: "[popover] { display: block !important }",
-  })
+  }),
 )
 ```
 
