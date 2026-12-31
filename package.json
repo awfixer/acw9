@@ -38,7 +38,7 @@
     "@vercel/container": "39.1.0",
     "@vercel/error-utils": "2.2.6",
     "@vercel/fetch": "7.0.0",
-    "@vercel/functions": "4.0.9",
+    "@vercel/functions": "4.0.10",
     "@vercel/nft": "1.11.23",
     "@vercel/og": "1.4.0",
     "@vercel/oidc": "6.0.9",
