@@ -4,14 +4,6 @@
       "vercel": {
         "type": "remote",
         "url": "https://mcp.vercel.com"
-      },
-      "entire-docs": {
-        "type": "remote",
-        "url": "https://docs.entire.com/mcp"
-      },
-      "entire": {
-        "type": "remote",
-        "url": "https://mcp.entire.com/mcp"
       }
     }
   }
