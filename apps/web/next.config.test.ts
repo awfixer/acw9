@@ -68,11 +68,26 @@ describe("next.config security headers", () => {
         "https://*.protect.clerk.com:*",
       ]),
     )
-    expect(directives.get("img-src")).toContain("https://img.clerk.com")
+    expect(directives.get("img-src")).toEqual(
+      expect.arrayContaining([
+        "https://img.clerk.com",
+        "https://clerk.acw.rest",
+        "https:",
+      ]),
+    )
     expect(directives.get("frame-src")).toEqual(
       expect.arrayContaining([
+        "https://clerk.acw.rest",
+        "https://*.clerk.accounts.dev",
         "https://challenges.cloudflare.com",
         "https://*.protect.clerk.com",
+      ]),
+    )
+    expect(directives.get("form-action")).toEqual(
+      expect.arrayContaining([
+        "'self'",
+        "https://clerk.acw.rest",
+        "https://*.clerk.accounts.dev",
       ]),
     )
   })

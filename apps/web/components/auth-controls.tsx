@@ -4,7 +4,7 @@ import { SignInButton, SignUpButton, UserButton, useAuth } from "@clerk/nextjs"
 
 import { cn } from "@workspace/ui/lib/utils"
 
-import { dashHref } from "@/lib/hosts"
+import { siteHref } from "@/lib/hosts"
 
 import { AppClerkProvider } from "./clerk-provider"
 import styles from "./nav.module.css"
@@ -22,6 +22,13 @@ function ClerkAuthControls({
 }: AuthControlsProps) {
   const { isLoaded, isSignedIn } = useAuth()
 
+  // Let Clerk open its menu, then close the nav so the menu is not trapped
+  // behind the modal dialog's top layer. Bind during render instead of in an
+  // effect so fast clicks cannot outrun the listener.
+  const handleUserButtonClick = () => {
+    queueMicrotask(onNavigate)
+  }
+
   if (!isLoaded) return null
 
   if (isSignedIn) {
@@ -29,15 +36,18 @@ function ClerkAuthControls({
       <>
         {!isDash && (
           <a
-            href={dashHref("/", hostname)}
+            href={siteHref("/account", hostname)}
             className={styles.caps}
             onClick={onNavigate}
           >
             Dashboard
           </a>
         )}
-        <div className={styles.drawerAuthUser}>
-          <UserButton />
+        <div
+          className={styles.drawerAuthUser}
+          onClickCapture={handleUserButtonClick}
+        >
+          <UserButton userProfileMode="navigation" userProfileUrl="/account" />
         </div>
       </>
     )

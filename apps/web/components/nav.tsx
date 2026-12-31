@@ -17,7 +17,7 @@ import { flushSync } from "react-dom"
 
 import { cn } from "@workspace/ui/lib/utils"
 
-import { dashHref, siteHref } from "@/lib/hosts"
+import { siteHref } from "@/lib/hosts"
 import {
   dashNavItemForPath,
   dashNavItems,
@@ -603,7 +603,7 @@ export default function Nav({
                   <>
                     {!isDash && (
                       <a
-                        href={dashHref("/", hostname)}
+                        href={siteHref("/account", hostname)}
                         className={styles.caps}
                         onClick={closeDrawer}
                       >

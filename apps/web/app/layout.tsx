@@ -1,11 +1,8 @@
 import type { Metadata } from "next"
-import { Analytics } from "@vercel/analytics/next"
-import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Geist, Geist_Mono } from "next/font/google"
 
 import "@workspace/ui/globals.css"
 import "./theme-transition.css"
-import Nav from "@/components/nav"
 import { Providers } from "@/components/providers"
 import { cn } from "@workspace/ui/lib/utils"
 
@@ -15,10 +12,6 @@ const fontMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
 })
-
-// Analytics and Speed Insights are served by Vercel; loading their scripts
-// anywhere else only produces 404 console errors.
-const onVercel = process.env.VERCEL === "1"
 
 export const metadata: Metadata = {
   title: "acw",
@@ -43,16 +36,7 @@ export default function RootLayout({
       )}
     >
       <body>
-        <Providers>
-          <Nav />
-          <main>{children}</main>
-        </Providers>
-        {onVercel ? (
-          <>
-            <Analytics />
-            <SpeedInsights />
-          </>
-        ) : null}
+        <Providers>{children}</Providers>
       </body>
     </html>
   )
