@@ -1,3 +1,4 @@
+mod api;
 mod fetch;
 mod tui;
 
@@ -25,6 +26,8 @@ enum Command {
         /// Object key in the bucket (test/girl resolves to test/girl.jpg)
         key: String,
     },
+    /// Show the account's subscription status from the ACW API
+    Subscription,
 }
 
 #[derive(Debug, Subcommand)]
@@ -48,6 +51,7 @@ async fn main() -> ExitCode {
         None => run_tui(),
         Some(Command::Auth { command }) => run_auth(command).await,
         Some(Command::Fetch { key }) => fetch::fetch_to_stdout(&key).await,
+        Some(Command::Subscription) => run_subscription().await,
     };
 
     match result {
@@ -89,5 +93,12 @@ async fn run_auth(command: AuthCommand) -> anyhow::Result<()> {
             }
         }
     }
+    Ok(())
+}
+
+async fn run_subscription() -> anyhow::Result<()> {
+    let access_token = api::stored_access_token()?;
+    let status = api::fetch_subscription(&access_token).await?;
+    println!("subscription: {}", api::format_subscription(&status));
     Ok(())
 }

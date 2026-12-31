@@ -1,0 +1,24 @@
+{
+  "name": "@acw/api",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/server.ts",
+    "start": "bun src/server.ts",
+    "lint": "bun lint --no-script",
+    "format": "bun fmt --no-script",
+    "fmt": "bun fmt --no-script",
+    "fmt:check": "bun fmt --check --no-script",
+    "typecheck": "bun check --no-script",
+    "check": "bun check --no-script"
+  },
+  "dependencies": {
+    "@clerk/backend": "3.41.0",
+    "elysia": "1.4.34"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/bun": "1.5.0"
+  }
+}
