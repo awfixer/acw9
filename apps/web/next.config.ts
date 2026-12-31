@@ -30,6 +30,10 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   transpilePackages: ["@workspace/ui"],
   headers() {
     return Promise.resolve([

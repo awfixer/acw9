@@ -1,17 +1,22 @@
-<!-- BEGIN:nextjs-agent-rules -->
+> **Update this file:** whenever conventions, commands, guardrails, or dependencies change, update this file in the same change. A stale file is worse than no file.
 
-# This is NOT the Next.js you know
+# Next.js
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+## This is NOT the Next.js you know
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `apps/web/node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 
-<!-- END:nextjs-agent-rules -->
+`agentRules` and `experimental.agentUpgrade` are disabled in `apps/web/next.config.ts` so `next dev` does not recreate a second `AGENTS.md` under `apps/web/`. This root file is the single source of agent instructions.
+
+## Next.js upgrade reminders
+
+Upgrade reminders are disabled in `apps/web/next.config.ts` (`experimental.agentUpgrade: false`) so `next dev` does not recreate `apps/web/AGENTS.md`. If they are re-enabled, follow any emitted reminders while respecting user instructions declining upgrades.
 
 # Project directives
 
 - This website is built on Vercel. We are on the free plan right now and will upgrade to Pro. What Vercel provides we shall use — prefer Vercel's platform features and services over building our own equivalents.
 - Do not write code for something the browser already provides.
+- Any shadcn/ui components we install must be reviewed and, where possible, aligned with our browser-API-first approach. Every UI/SDK component we build must be reviewed for the same problem: prefer what the browser already provides over reimplementing it.
 
 we do not take shortcuts here, do the work or do nothing
 
