@@ -13,7 +13,7 @@ const contentSecurityPolicy = [
   "frame-src 'self' https://clerk.acw.rest https://*.clerk.accounts.dev https://challenges.cloudflare.com https://*.protect.clerk.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
-  "form-action 'self' https://clerk.acw.rest https://*.clerk.accounts.dev",
+  "form-action 'self' https://clerk.acw.rest https://*.clerk.accounts.dev http://127.0.0.1:* http://localhost:*",
 ].join("; ")
 
 const securityHeaders = [

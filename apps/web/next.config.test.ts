@@ -92,6 +92,14 @@ describe("next.config security headers", () => {
     )
   })
 
+  test("allows loopback OAuth redirects after the consent form submission", async () => {
+    const directives = parseDirectives(await loadCsp())
+
+    expect(directives.get("form-action")).toEqual(
+      expect.arrayContaining(["http://127.0.0.1:*", "http://localhost:*"]),
+    )
+  })
+
   test("does not keep unused Fingerprint default origins in CSP", async () => {
     const directives = parseDirectives(await loadCsp())
 

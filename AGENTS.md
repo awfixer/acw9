@@ -19,7 +19,7 @@ Upgrade reminders are disabled in `apps/web/next.config.ts` (`experimental.agent
 - Any shadcn/ui components we install must be reviewed and, where possible, aligned with our browser-API-first approach. Every UI/SDK component we build must be reviewed for the same problem: prefer what the browser already provides over reimplementing it.
 - BotID is configured for `POST /api/*` in `apps/web/instrumentation-client.ts` and verified with `checkBotId()` in `apps/web/app/api/botid/route.ts`. Any server handler that calls `checkBotId()` must be listed in the client `protect` array. Vercel routes BotID challenge and detection requests automatically, so do not add `withBotId` to `apps/web/next.config.ts`.
 - Fingerprint device identification uses `@fingerprint/react`, initialized once by `FingerprintClientProvider` in `apps/web/app/(app)/layout.tsx` (region `us`, custom endpoint `https://9.acw.rest`, overridable via `NEXT_PUBLIC_FINGERPRINT_PUBLIC_API_KEY` and `NEXT_PUBLIC_FINGERPRINT_ENDPOINTS`). The CSP in `apps/web/next.config.ts` must keep `https://9.acw.rest` in `script-src`/`connect-src` and `worker-src blob:`.
-- Clerk authentication uses `@clerk/nextjs` with `clerkMiddleware()` in `apps/web/proxy.ts`. Auth controls and all Clerk pages use `AppClerkProvider` from `apps/web/components/clerk-provider.tsx` (shadcn theme from `@clerk/ui`; sign-in/up/out URLs and task routes are configured there) so Clerk's client SDK loads only on those surfaces. App pages live under `apps/web/app/(app)/` with the shared nav and Fingerprint provider; OAuth pages (`/oauth/consent`, `/oauth/device`, `/sso-callback`) live under `apps/web/app/(oauth)/` with a minimal layout and `strict-origin-when-cross-origin` referrer metadata. Never expose `CLERK_SECRET_KEY` to client code; the CSP in `apps/web/next.config.ts` must keep Clerk's frontend/server hosts allowed in `script-src`, `connect-src`, `img-src`, `frame-src`, and `form-action`.
+- Clerk authentication uses `@clerk/nextjs` with `clerkMiddleware()` in `apps/web/proxy.ts`. Auth controls and all Clerk pages use `AppClerkProvider` from `apps/web/components/clerk-provider.tsx` (shadcn theme from `@clerk/ui`; sign-in/up/out URLs and task routes are configured there) so Clerk's client SDK loads only on those surfaces. App pages live under `apps/web/app/(app)/` with the shared nav and Fingerprint provider; OAuth pages (`/oauth/consent`, `/oauth/device`, `/sso-callback`) live under `apps/web/app/(oauth)/` with a minimal layout and `strict-origin-when-cross-origin` referrer metadata. Never expose `CLERK_SECRET_KEY` to client code; the CSP in `apps/web/next.config.ts` must keep Clerk's frontend/server hosts allowed in `script-src`, `connect-src`, `img-src`, `frame-src`, and `form-action`, and keep loopback OAuth redirects (`http://127.0.0.1:*`, `http://localhost:*`) allowed in `form-action` for the CLI consent flow.
 
 we do not take shortcuts here, do the work or do nothing
 
@@ -59,3 +59,24 @@ bun run budget         # client byte budgets + secret scan (after build)
   the Node toolchain.
 - Do not stop at green until the build, tests, lint, format check, mutation
   check, budget, and (for UI work) browser audits all pass.
+
+# CLI (`cli/`)
+
+The `acw` CLI and TUI live in `cli/` as a standalone Cargo workspace (edition 2024, resolver 3); it is not part of the Bun/Turbo workspace.
+
+- No shortcuts. Do the work. Update this file as the project changes — a stale file is worse than no file. Interview and ask; do not assume. Always ask questions.
+- Workspace members: `cli/crates/auth` (`acw-auth`) and `cli/crates/cli` (binary `acw`).
+- `clerk-rs` is declared in `cli/Cargo.toml` `[workspace.dependencies]` and used by `crates/auth` (token verification helper).
+- Plain `acw` opens the ratatui TUI. Subcommands are scriptable: stdout carries results, diagnostics go to stderr.
+- `acw auth login [--no-browser]` runs Clerk OAuth authorization code + PKCE with a loopback callback.
+  - Default issuer: `https://clerk.acw.rest`; public OAuth app `acw CLI`, client id `YeMuH6EuDLqWwFaa`.
+  - Overrides: `ACW_CLERK_ISSUER`, `ACW_CLERK_CLIENT_ID`, `ACW_CLERK_SCOPES`.
+  - The Clerk production instance redirects consent to `https://acw.rest/oauth/consent` (verified via FAPI `/environment` `oauth_consent_url`).
+  - Credentials are stored at `${XDG_CONFIG_HOME:-$HOME/.config}/acw/auth.json` with mode 0600.
+- `acw fetch <key>` streams raw object bytes to stdout from private Tigris bucket `build-objects` via `aws-sdk-s3`.
+  - Tigris has no official Rust SDK (their SDK is TypeScript/Go); Rust uses the S3-compatible API at `https://t3.storage.dev`.
+  - Credentials: `TIGRIS_STORAGE_ACCESS_KEY_ID` and `TIGRIS_STORAGE_SECRET_ACCESS_KEY` (optional `TIGRIS_STORAGE_SESSION_TOKEN`, `TIGRIS_STORAGE_BUCKET`, `TIGRIS_STORAGE_ENDPOINT`; AWS_* fallbacks exist).
+  - The binary reads process environment only; for dev, source the gitignored `cli/.env` (`set -a; source .env; set +a` from `cli/`). Future: secrets/config like `.env` should live somewhere gated by Clerk auth instead of locally.
+  - `test/girl` is aliased to `test/girl.jpg`.
+- Environment files are gitignored and must stay out of git: `cli/.env` (Tigris/AWS variables: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_ENDPOINT_URL_IAM`, `AWS_REGION`, `TIGRIS_STORAGE_ACCESS_KEY_ID`, `TIGRIS_STORAGE_SECRET_ACCESS_KEY`, `TIGRIS_STORAGE_ENDPOINT`) and `apps/web/.env.local` (Clerk/fingerprint variables). Never drop variables from either file when reorganizing.
+- Verify from `cli/` with `cargo test --workspace` and `cargo check --workspace`.

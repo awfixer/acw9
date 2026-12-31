@@ -25,6 +25,14 @@
       "clerk": {
         "type": "remote",
         "url": "https://mcp.clerk.com/mcp"
+      },
+      "tigris": {
+        "type": "remote",
+        "url": "https://mcp.storage.dev/mcp"
+      },
+      "tinyfish": {
+        "type": "remote",
+        "url": "https://agent.tinyfish.ai/mcp"
       }
     }
   }
