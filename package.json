@@ -35,7 +35,7 @@
   },
   "overrides": {
     "glob": "15.0.20",
-    "minimatch": "11.0.31",
+    "minimatch": "11.0.33",
     "path-to-regexp": "6.3.0",
     "smol-toml": "1.9.1",
     "tar": "8.2.3"
