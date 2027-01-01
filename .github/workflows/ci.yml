@@ -10,13 +10,11 @@ permissions:
   contents: read
 
 # Clerk middleware needs publishable/secret keys to initialize the production
-# server used by the browser audit. The publishable key points at the public
-# production FAPI host (allowed by the CSP, and avoids dev-instance handshake
-# redirects); the secret is a placeholder because the audit only visits public
-# routes and never calls Clerk's Backend API.
+# server used by the browser audit. These repository secrets hold the Clerk
+# development-instance keys (the audit only visits public routes).
 env:
-  NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_live_Y2xlcmsuYWN3LnJlc3Qk
-  CLERK_SECRET_KEY: sk_live_ci_placeholder
+  NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
+  CLERK_SECRET_KEY: ${{ secrets.CLERK_SECRET_KEY }}
 
 concurrency:
   group: ci-${{ github.ref }}
