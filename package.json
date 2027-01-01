@@ -30,12 +30,12 @@
     "jsdom": "31.3.0",
     "lighthouse": "13.9.1",
     "playwright-core": "1.66.1",
-    "turbo": "2.11.18",
+    "turbo": "2.11.19",
     "vitest": "5.1.2"
   },
   "overrides": {
     "glob": "15.0.20",
-    "minimatch": "11.0.31",
+    "minimatch": "11.0.33",
     "path-to-regexp": "6.3.0",
     "smol-toml": "1.9.1",
     "tar": "8.2.3"
@@ -60,7 +60,7 @@
     "@vercel/container": "39.1.0",
     "@vercel/error-utils": "2.2.6",
     "@vercel/fetch": "7.0.0",
-    "@vercel/functions": "4.0.9",
+    "@vercel/functions": "4.0.10",
     "@vercel/nft": "1.11.23",
     "@vercel/og": "1.4.0",
     "@vercel/oidc": "6.0.10",
@@ -75,13 +75,13 @@
     "flags": "4.7.0",
     "gsap": "3.15.1",
     "mixpart": "0.0.7",
-    "resend": "6.51.2",
+    "resend": "6.51.3",
     "run": "3.0.0",
     "sandbox": "5.4.1",
     "satori": "0.67.2",
     "streamdown": "2.8.4",
     "three": "0.188.0",
-    "workflow": "5.13.2",
+    "workflow": "5.13.3",
     "zustand": "5.1.1"
   }
 }
