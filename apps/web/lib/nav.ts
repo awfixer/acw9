@@ -1,17 +1,9 @@
 const rawNavItems = [
   { to: "/", label: "1. Home", title: "Home" },
-  { to: "/doohickeys", label: "2. Doohickeys", title: "Doohickeys" },
-  { to: "/noise", label: "3. Noise", title: "Noise" },
-  { to: "/places", label: "4. Places", title: "Places" },
-  {
-    to: "/things",
-    label: "5. Curated Consumerism",
-    title: "Curated Consumerism",
-  },
-  { to: "/pod", label: "6. Pod", title: "Pod" },
-  { to: "/cart", label: "7. Cart", title: "Cart" },
-  { to: "/credits", label: "8. Credits", title: "Credits" },
-  { to: "/who", label: "9. Who is ACW", title: "Who is ACW" },
+  { to: "/support", label: "2. Support", title: "Support" },
+  { to: "/account", label: "3. Account", title: "Account" },
+  { to: "/build", label: "4. Build", title: "Build" },
+  { to: "/umcp", label: "5. UMCP", title: "UMCP" },
 ] as const
 
 const rawDashNavItems = [

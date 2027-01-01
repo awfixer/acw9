@@ -13,7 +13,7 @@ import {
 
 describe("nav items", () => {
   test("site and dashboard items carry evenly spaced wheel angles", () => {
-    expect(navItems).toHaveLength(9)
+    expect(navItems).toHaveLength(5)
     expect(dashNavItems).toHaveLength(9)
     expect(navItems[0]).toMatchObject({
       to: "/",
@@ -23,17 +23,28 @@ describe("nav items", () => {
       slot: -90,
     })
     expect(navItems[1]).toMatchObject({
-      to: "/doohickeys",
+      to: "/support",
+      title: "Support",
       index: 1,
-      angle: 50,
-      slot: -50,
+      angle: 18,
+      slot: -18,
     })
-    expect(navItems[8]?.angle).toBe(-230)
+    expect(navItems.map((item) => item.to)).toEqual([
+      "/",
+      "/support",
+      "/account",
+      "/build",
+      "/umcp",
+    ])
+    expect(navItems[4]?.angle).toBe(-198)
   })
 
   test("resolves site items and titles by pathname", () => {
     expect(navItemForPath("/")?.to).toBe("/")
-    expect(navItemForPath("/places/abc")?.to).toBe("/places")
+    expect(navItemForPath("/build/help")?.to).toBe("/build")
+    expect(navItemForPath("/umcp")?.to).toBe("/umcp")
+    expect(navItemForPath("/account/profile")?.to).toBe("/account")
+    expect(navItemForPath("/support")?.to).toBe("/support")
     expect(navItemForPath("/dash")?.to).toBeUndefined()
     expect(navTitleForPath("/login")).toBe("Sign in")
     expect(navTitleForPath("/signup")).toBe("Sign up")
@@ -63,16 +74,16 @@ describe("nav items", () => {
     expect(nearestEquivalentAngle(350, 10)).toBe(370)
     expect(nearestEquivalentAngle(-10, 350)).toBe(-10)
     expect(nearestNavItem(50, navItems)).toMatchObject({
-      item: { to: "/doohickeys" },
-      angle: 50,
+      item: { to: "/support" },
+      angle: 18,
     })
     expect(nearestNavItem(80, navItems)).toMatchObject({
       item: { to: "/" },
       angle: 90,
     })
     expect(nearestNavItem(130, navItems)).toMatchObject({
-      item: { to: "/who" },
-      angle: 130,
+      item: { to: "/umcp" },
+      angle: 162,
     })
   })
 })
