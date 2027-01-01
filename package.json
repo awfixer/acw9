@@ -81,7 +81,7 @@
     "satori": "0.67.2",
     "streamdown": "2.8.4",
     "three": "0.188.0",
-    "workflow": "5.13.2",
+    "workflow": "5.13.3",
     "zustand": "5.1.1"
   }
 }
