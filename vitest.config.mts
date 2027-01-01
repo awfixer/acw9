@@ -25,6 +25,7 @@ export default defineConfig({
   test: {
     environment: "node",
     include: [
+      "apps/api/**/*.test.ts",
       "apps/web/**/*.test.{ts,tsx}",
       "packages/**/*.test.{ts,tsx}",
       "scripts/**/*.test.ts",

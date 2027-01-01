@@ -152,7 +152,7 @@ describe("<Nav />", () => {
     fireEvent.click(screen.getByRole("button", { name: "Open menu — Home" }))
     expect(
       screen.getByRole("link", { name: "Dashboard" }).getAttribute("href"),
-    ).toBe("/dash")
+    ).toBe("/account")
     fireEvent.click(screen.getByRole("button", { name: "Sign out" }))
     await waitFor(() => {
       expect(onSignOut).toHaveBeenCalledTimes(1)

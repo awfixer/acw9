@@ -10,18 +10,6 @@ vi.mock("next/font/google", () => ({
   Geist_Mono: () => ({ variable: "--font-mono" }),
 }))
 
-vi.mock("@vercel/analytics/next", () => ({
-  Analytics: () => null,
-}))
-
-vi.mock("@vercel/speed-insights/next", () => ({
-  SpeedInsights: () => null,
-}))
-
-vi.mock("@/components/nav", () => ({
-  default: () => <nav>nav</nav>,
-}))
-
 vi.mock("@/components/providers", () => ({
   Providers: ({ children }: { children?: React.ReactNode }) => (
     <section data-providers>{children}</section>

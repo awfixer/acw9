@@ -55,3 +55,6 @@ audit-results/
 
 # Parrot mutation cache
 .parrot/
+
+# Rust build output (cli)
+cli/target/

@@ -1,0 +1,22 @@
+[package]
+name = "acw"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "ACW command-line client and TUI"
+
+[[bin]]
+name = "acw"
+path = "src/main.rs"
+
+[dependencies]
+acw-auth = { workspace = true }
+anyhow = { workspace = true }
+aws-sdk-s3 = { workspace = true }
+clap = { workspace = true }
+crossterm = { workspace = true }
+ratatui = { workspace = true }
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
