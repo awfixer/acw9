@@ -1,12 +1,9 @@
-use std::env;
-
-use anyhow::{Context, Result, anyhow, bail};
+use anyhow::{Context, Result, bail};
 use aws_sdk_s3::Client;
 use aws_sdk_s3::config::{BehaviorVersion, Credentials, Region};
 use tokio::io::AsyncWriteExt;
 
-pub const DEFAULT_BUCKET: &str = "build-objects";
-pub const DEFAULT_ENDPOINT: &str = "https://t3.storage.dev";
+use crate::api::{self, StorageCredentials};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct FetchSettings {
@@ -18,45 +15,14 @@ pub struct FetchSettings {
 }
 
 impl FetchSettings {
-    pub fn from_env() -> Result<Self> {
-        let access_key_id = env::var("TIGRIS_STORAGE_ACCESS_KEY_ID")
-            .or_else(|_| env::var("AWS_ACCESS_KEY_ID"))
-            .map_err(|_| {
-                anyhow!(
-                    "missing Tigris credentials: set TIGRIS_STORAGE_ACCESS_KEY_ID and TIGRIS_STORAGE_SECRET_ACCESS_KEY"
-                )
-            })?;
-        let secret_access_key = env::var("TIGRIS_STORAGE_SECRET_ACCESS_KEY")
-            .or_else(|_| env::var("AWS_SECRET_ACCESS_KEY"))
-            .map_err(|_| {
-                anyhow!(
-                    "missing Tigris credentials: set TIGRIS_STORAGE_ACCESS_KEY_ID and TIGRIS_STORAGE_SECRET_ACCESS_KEY"
-                )
-            })?;
-        let session_token = env::var("TIGRIS_STORAGE_SESSION_TOKEN")
-            .ok()
-            .filter(|value| !value.is_empty())
-            .or_else(|| {
-                env::var("AWS_SESSION_TOKEN")
-                    .ok()
-                    .filter(|value| !value.is_empty())
-            });
-        let bucket = env::var("TIGRIS_STORAGE_BUCKET")
-            .ok()
-            .filter(|value| !value.is_empty())
-            .unwrap_or_else(|| DEFAULT_BUCKET.to_owned());
-        let endpoint = env::var("TIGRIS_STORAGE_ENDPOINT")
-            .ok()
-            .filter(|value| !value.is_empty())
-            .unwrap_or_else(|| DEFAULT_ENDPOINT.to_owned());
-
-        Ok(Self {
-            bucket,
-            endpoint,
-            access_key_id,
-            secret_access_key,
-            session_token,
-        })
+    pub fn from_credentials(credentials: StorageCredentials) -> Self {
+        Self {
+            bucket: credentials.bucket,
+            endpoint: credentials.endpoint,
+            access_key_id: credentials.access_key_id,
+            secret_access_key: credentials.secret_access_key,
+            session_token: credentials.session_token,
+        }
     }
 }
 
@@ -92,7 +58,9 @@ pub async fn fetch_to_stdout(raw_key: &str) -> Result<()> {
         bail!("object key is required");
     }
 
-    let settings = FetchSettings::from_env()?;
+    let access_token = api::stored_access_token()?;
+    let credentials = api::fetch_storage_credentials(&access_token).await?;
+    let settings = FetchSettings::from_credentials(credentials);
     let client = build_client(&settings);
     let response = client
         .get_object()
@@ -132,5 +100,27 @@ mod tests {
         assert_eq!(resolve_key("/test/girl"), "test/girl.jpg");
         assert_eq!(resolve_key("test/girl.jpg"), "test/girl.jpg");
         assert_eq!(resolve_key("other/key.bin"), "other/key.bin");
+    }
+
+    #[test]
+    fn builds_settings_from_api_credentials() {
+        let settings = FetchSettings::from_credentials(StorageCredentials {
+            bucket: "build-objects".to_owned(),
+            endpoint: "https://t3.storage.dev".to_owned(),
+            region: "auto".to_owned(),
+            access_key_id: "AK".to_owned(),
+            secret_access_key: "SK".to_owned(),
+            session_token: Some("SESSION".to_owned()),
+        });
+        assert_eq!(
+            settings,
+            FetchSettings {
+                bucket: "build-objects".to_owned(),
+                endpoint: "https://t3.storage.dev".to_owned(),
+                access_key_id: "AK".to_owned(),
+                secret_access_key: "SK".to_owned(),
+                session_token: Some("SESSION".to_owned()),
+            }
+        );
     }
 }
