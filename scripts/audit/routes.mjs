@@ -1,7 +1,7 @@
 // Routes the audit covers. The app has a small fixed route tree, so the
 // roster is declared here: every page route (the 404 probes and interactive
 // checks are exercised in the audit flow in axe.mjs). Add new routes here.
-const CORE_ROUTES = ["/"]
+const CORE_ROUTES = ["/", "/build", "/umcp", "/support"]
 
 function normalizePath(pathname) {
   if (pathname.length > 1) return pathname.replace(/\/+$/u, "")

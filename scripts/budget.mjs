@@ -25,8 +25,9 @@ const REPORT = resolve(ROOT, "audit-results/budget.json")
 const LIMITS = {
   // Raw bytes of every client .js file (measured baseline: ~656 KB before
   // Clerk; ~940 KB with Clerk's client SDK, which is lazy-loaded off the
-  // initial page).
-  totalJs: Number(process.env.BUDGET_JS_TOTAL || 960 * 1024),
+  // initial page; ~1026.5 KB after adding TanStack Form (~72 KB) for the
+  // support form).
+  totalJs: Number(process.env.BUDGET_JS_TOTAL || 1040 * 1024),
   // Largest single client .js file (measured baseline: ~231 KB).
   maxJsFile: Number(process.env.BUDGET_JS_FILE || 256 * 1024),
   // Raw bytes of every client .css file (measured baseline: ~37 KB).

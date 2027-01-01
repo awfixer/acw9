@@ -33,6 +33,18 @@
       "tinyfish": {
         "type": "remote",
         "url": "https://agent.tinyfish.ai/mcp"
+      },
+      "resend-docs": {
+        "type": "remote",
+        "url": "https://resend.com/docs/mcp"
+      },
+      "resend": {
+        "type": "remote",
+        "url": "https://mcp.resend.com/mcp"
+      },
+      "mcprs": {
+        "type": "remote",
+        "url": "https://rs.umcp.app/mcp"
       }
     }
   }
