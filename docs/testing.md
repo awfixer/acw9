@@ -59,8 +59,9 @@ cache and test selection.
 Next.js production server under Bun behind a local brotli/gzip proxy (like
 Vercel's edge) unless `AUDIT_URL` points at an already-running server.
 
-- **Routes**: `scripts/audit/routes.mjs` declares every page route (currently
-  `/`). Add new routes there.
+- **Routes**: `scripts/audit/routes.mjs` declares every public page route (`/`,
+  `/build`, `/umcp`, `/support`, `/legal`, `/legal/privacy`). Add new routes
+  there.
 - **Accessibility (`scripts/audit/axe.mjs`)**: uses `@axe-core/playwright` with
   `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`, and `best-practice`
   tags. It also runs custom checks (title, meta description, `lang`, responsive

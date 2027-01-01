@@ -30,8 +30,10 @@ const LIMITS = {
   totalJs: Number(process.env.BUDGET_JS_TOTAL || 1040 * 1024),
   // Largest single client .js file (measured baseline: ~231 KB).
   maxJsFile: Number(process.env.BUDGET_JS_FILE || 256 * 1024),
-  // Raw bytes of every client .css file (measured baseline: ~37 KB).
-  totalCss: Number(process.env.BUDGET_CSS_TOTAL || 48 * 1024),
+  // Raw bytes of every client .css file. Measured 40,019 bytes before the
+  // legal pages; the `/legal` and `/legal/privacy` CSS module adds 11,702
+  // bytes (51,721 bytes total), so the ceiling is 56 KB.
+  totalCss: Number(process.env.BUDGET_CSS_TOTAL || 56 * 1024),
   // Everything else under .next/static (fonts, images, favicon...; baseline
   // ~168 KB).
   totalOther: Number(process.env.BUDGET_OTHER_TOTAL || 300 * 1024),
