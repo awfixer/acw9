@@ -26,7 +26,10 @@ configuration and aliases `@` to `apps/web` and `@workspace/ui` to
 `packages/ui/src`. Tests use explicit imports from `vitest`.
 
 - Tests live beside the code: `apps/web/lib/*.test.ts`,
-  `apps/web/components/*.test.tsx`, `scripts/**/*.test.ts`.
+  `apps/web/components/*.test.tsx`, `apps/api/src/*.test.ts`,
+  `scripts/**/*.test.ts`. API tests call the real Elysia handler through
+  `app.handle()` with a fake Clerk gateway; never hit Clerk or Tigris from a
+  unit test.
 - DOM tests opt into jsdom with `// @vitest-environment jsdom` on line 1. Call
   `cleanup()` in `afterEach` and reset any shared DOM state.
 - Component tests use `@testing-library/react` with role/label queries and

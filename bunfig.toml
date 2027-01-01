@@ -15,6 +15,7 @@ ignorePatterns = [
   ".playwright-mcp/",
   ".parrot/",
   "audit-results/",
+  "cli/target/",
   "pnpm-lock.yaml",
   ".pnpm-store/",
 ]
@@ -37,6 +38,7 @@ ignorePatterns = [
   ".playwright-mcp/**",
   ".parrot/**",
   "audit-results/**",
+  "cli/target/**",
 ]
 
 [lint.categories]
