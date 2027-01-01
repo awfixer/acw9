@@ -70,6 +70,16 @@ describe("acw api", () => {
     expect(await response.json()).toEqual({ ok: true })
   })
 
+  it("redirects the API root to the main site", async () => {
+    const response = await createApp({ env, clerk: gateway() }).handle(
+      request("/"),
+    )
+    expect(response.status).toBe(302)
+    expect(response.headers.get("location")).toBe("https://acw.rest")
+    expect(response.headers.get("cache-control")).toBe("no-store")
+    expect(await response.text()).toBe("")
+  })
+
   it("rejects missing or malformed authorization", async () => {
     const app = createApp({ env, clerk: gateway() })
     const cases: ReadonlyArray<Record<string, string>> = [
