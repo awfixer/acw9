@@ -32,6 +32,13 @@ function jsonResponse(body: unknown): Response {
   return Response.json(body, { headers: COMMON_HEADERS })
 }
 
+function redirectResponse(location: string): Response {
+  return new Response(null, {
+    status: 302,
+    headers: { ...COMMON_HEADERS, location },
+  })
+}
+
 type AuthOutcome =
   { ok: true; user: AuthenticatedUser } | { ok: false; response: Response }
 
@@ -125,6 +132,7 @@ export function createApp({ env, clerk }: AppDependencies) {
       return errorResponse(500, "internal_error", "Unexpected server error")
     })
     .get("/healthz", () => jsonResponse({ ok: true }))
+    .get("/", () => redirectResponse("https://acw.rest"))
     .get("/v1/subscription", async ({ request }) => {
       const auth = await authenticate(clerk, env, request)
       if (!auth.ok) return auth.response
