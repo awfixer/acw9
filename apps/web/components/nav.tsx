@@ -170,6 +170,8 @@ export default function Nav({
 
   const dialogRef = useRef<HTMLDialogElement>(null)
   const wheelRef = useRef<HTMLDivElement>(null)
+  const siteMarkRef = useRef<HTMLAnchorElement>(null)
+  const toolbarRef = useRef<HTMLDivElement>(null)
   const infoToggleRef = useRef<HTMLButtonElement>(null)
   const infoCloseRef = useRef<HTMLButtonElement>(null)
   const previousPanelRef = useRef<"menu" | "info" | null>(null)
@@ -177,6 +179,57 @@ export default function Nav({
   const dragRef = useRef<DragState | null>(null)
   const rotationRef = useRef(90)
   const themeTransitionRef = useRef(0)
+  const [footerOverlap, setFooterOverlap] = useState(false)
+
+  // Fade the site-wide nav out whenever its fixed elements would visually
+  // overlap a page footer, and bring it back as soon as they no longer do.
+  useEffect(() => {
+    let frame = 0
+
+    const measure = () => {
+      const navRects: DOMRect[] = []
+      for (const element of [siteMarkRef.current, toolbarRef.current]) {
+        if (!element) continue
+        const rect = element.getBoundingClientRect()
+        if (rect.width > 0 && rect.height > 0) navRects.push(rect)
+      }
+      const footerRects = [...document.querySelectorAll("footer")]
+        .filter((footer) => !footer.closest("dialog"))
+        .map((footer) => footer.getBoundingClientRect())
+        .filter((rect) => rect.width > 0 && rect.height > 0)
+      const overlap = navRects.some((nav) =>
+        footerRects.some(
+          (footer) =>
+            footer.left < nav.right &&
+            footer.right > nav.left &&
+            footer.top < nav.bottom &&
+            footer.bottom > nav.top,
+        ),
+      )
+      setFooterOverlap(overlap)
+    }
+
+    const schedule = () => {
+      if (frame !== 0) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        measure()
+      })
+    }
+
+    measure()
+    window.addEventListener("scroll", schedule, { passive: true })
+    window.addEventListener("resize", schedule)
+    const resizeObserver =
+      typeof ResizeObserver === "function" ? new ResizeObserver(schedule) : null
+    resizeObserver?.observe(document.body)
+    return () => {
+      if (frame !== 0) cancelAnimationFrame(frame)
+      window.removeEventListener("scroll", schedule)
+      window.removeEventListener("resize", schedule)
+      resizeObserver?.disconnect()
+    }
+  }, [])
 
   // Keep the active label on the left-hand indicator whenever the route
   // changes. Rotation is written straight to the DOM: pointer drags never
@@ -379,9 +432,10 @@ export default function Nav({
   }
 
   return (
-    <div className={styles.root}>
-      <header>
+    <div className={cn(styles.root, footerOverlap && styles.footerHidden)}>
+      <header inert={footerOverlap}>
         <Link
+          ref={siteMarkRef}
           href={isDash ? "/dash" : "/"}
           className={styles.siteMark}
           aria-label={isDash ? "Dashboard overview" : "acw home"}
@@ -389,7 +443,10 @@ export default function Nav({
           acw
         </Link>
 
-        <div className={cn(styles.toolbar, drawerOpen && styles.isHidden)}>
+        <div
+          ref={toolbarRef}
+          className={cn(styles.toolbar, drawerOpen && styles.isHidden)}
+        >
           <button
             className={styles.toolbarSquare}
             type="button"

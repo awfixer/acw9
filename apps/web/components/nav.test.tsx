@@ -162,4 +162,64 @@ describe("<Nav />", () => {
     })
     expect(mocks.refresh).toHaveBeenCalledTimes(1)
   })
+
+  test("fades over a page footer and returns when the footer leaves", async () => {
+    render(<Nav />)
+    const header = screen.getByRole("banner")
+    const mark = screen.getByRole("link", { name: "acw home" })
+    const toolbar = screen.getByRole("button", {
+      name: "Open menu — Home",
+    }).parentElement!
+    const footer = document.createElement("footer")
+    document.body.append(footer)
+
+    const rect = (top: number, bottom: number, left = 0, right = 1000) =>
+      ({
+        bottom,
+        height: bottom - top,
+        left,
+        right,
+        top,
+        width: right - left,
+        x: left,
+        y: top,
+        toJSON: () => ({}),
+      }) as DOMRect
+
+    let footerTop = 1200
+    const markRect = vi
+      .spyOn(mark, "getBoundingClientRect")
+      .mockReturnValue(rect(20, 74, 700, 800))
+    const toolbarRect = vi
+      .spyOn(toolbar, "getBoundingClientRect")
+      .mockReturnValue(rect(800, 840, 500, 1000))
+    const footerRect = vi
+      .spyOn(footer, "getBoundingClientRect")
+      .mockImplementation(() => rect(footerTop, 2000))
+
+    try {
+      fireEvent.scroll(window)
+      await waitFor(() => {
+        expect(header.hasAttribute("inert")).toBe(false)
+      })
+
+      footerTop = 790
+      fireEvent.scroll(window)
+      await waitFor(() => {
+        expect(header.hasAttribute("inert")).toBe(true)
+      })
+      expect(header.parentElement?.className).toMatch(/footerHidden/u)
+
+      footerTop = 2000
+      fireEvent.scroll(window)
+      await waitFor(() => {
+        expect(header.hasAttribute("inert")).toBe(false)
+      })
+    } finally {
+      markRect.mockRestore()
+      toolbarRect.mockRestore()
+      footerRect.mockRestore()
+      footer.remove()
+    }
+  })
 })

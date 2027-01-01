@@ -26,16 +26,20 @@ const LIMITS = {
   // Raw bytes of every client .js file (measured baseline: ~656 KB before
   // Clerk; ~940 KB with Clerk's client SDK, which is lazy-loaded off the
   // initial page; ~1026.5 KB after adding TanStack Form (~72 KB) for the
-  // support form).
-  totalJs: Number(process.env.BUDGET_JS_TOTAL || 1040 * 1024),
+  // support form; 1,038.2 KB / 1,063,113 bytes after the Build pages added the
+  // Build nav, footer theme cycle, draggable wordmark, and nav footer-overlap
+  // fade, so the ceiling is 1080 KB).
+  totalJs: Number(process.env.BUDGET_JS_TOTAL || 1080 * 1024),
   // Largest single client .js file (measured baseline: ~231 KB).
   maxJsFile: Number(process.env.BUDGET_JS_FILE || 256 * 1024),
   // Raw bytes of every client .css file. Measured 40,019 bytes before the
-  // legal pages; the `/legal` and `/legal/privacy` CSS module adds 11,702
-  // bytes (51,721 bytes total), so the ceiling is 56 KB.
-  totalCss: Number(process.env.BUDGET_CSS_TOTAL || 56 * 1024),
+  // legal pages; the `/legal` and `/legal/privacy` CSS module brought it to
+  // 51,721 bytes. The Build shell + home CSS modules add 23,815 bytes
+  // (75,536 bytes total), so the ceiling is 78 KB.
+  totalCss: Number(process.env.BUDGET_CSS_TOTAL || 78 * 1024),
   // Everything else under .next/static (fonts, images, favicon...; baseline
-  // ~168 KB).
+  // ~168 KB; 231,435 bytes after adding OpenMono and the Build/provider/tool
+  // logo SVGs), so the ceiling is 300 KB.
   totalOther: Number(process.env.BUDGET_OTHER_TOTAL || 300 * 1024),
 }
 

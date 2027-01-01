@@ -149,5 +149,5 @@ export const WEBSITE_STACK: readonly string[] = [
   "Tailwind CSS, shadcn/ui, and Clerk's shadcn theme for styling and interface components.",
   "next-themes for the light and dark appearance preference stored in your browser.",
   "TanStack Form and valibot for the support form and its validation rules.",
-  "Geist and Geist Mono typefaces, self-hosted at build time through next/font, so the fonts make no runtime request to Google.",
+  "Geist and Geist Mono typefaces for acw, and OpenMono for the Build pages, all self-hosted at build time through next/font, so the fonts make no runtime request to Google.",
 ]

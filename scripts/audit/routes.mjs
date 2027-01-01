@@ -4,6 +4,10 @@
 const CORE_ROUTES = [
   "/",
   "/build",
+  "/build/plans",
+  "/build/models",
+  "/build/enterprise",
+  "/build/docs",
   "/umcp",
   "/support",
   "/legal",
