@@ -438,7 +438,7 @@ export const GET = createFlagsDiscoveryEndpoint(() =>
   getPostHogProviderData({
     personalApiKey: process.env.POSTHOG_PERSONAL_API_KEY!,
     projectId: process.env.POSTHOG_PROJECT_ID!,
-  })
+  }),
 )
 ```
 

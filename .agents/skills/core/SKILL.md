@@ -41,7 +41,7 @@ export const schema = defineSchema(
   }),
   {
     promptTemplate: myPromptTemplate, // Optional custom AI prompt
-  }
+  },
 )
 ```
 

@@ -4,6 +4,35 @@
       "vercel": {
         "type": "remote",
         "url": "https://mcp.vercel.com"
+      },
+      "logo": {
+        "type": "remote",
+        "url": "https://mcp.logo.dev/mcp"
+      },
+      "firecrawl": {
+        "type": "remote",
+        "url": "https://mcp.firecrawl.dev/v2/mcp-oauth"
+      },
+      "playwright": {
+        "type": "local",
+        "command": ["playwright-mcp", "--headless", "--isolated"],
+        "enabled": true
+      },
+      "fingerpring": {
+        "type": "remote",
+        "url": "https://mcp.fpjs.io/mcp"
+      },
+      "clerk": {
+        "type": "remote",
+        "url": "https://mcp.clerk.com/mcp"
+      },
+      "tigris": {
+        "type": "remote",
+        "url": "https://mcp.storage.dev/mcp"
+      },
+      "tinyfish": {
+        "type": "remote",
+        "url": "https://agent.tinyfish.ai/mcp"
       }
     }
   }

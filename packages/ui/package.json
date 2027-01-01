@@ -4,12 +4,15 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "lint": "bun lint",
-    "format": "bun fmt",
-    "typecheck": "bun check",
-    "check": "bun check"
+    "lint": "bun lint --no-script",
+    "format": "bun fmt --no-script",
+    "fmt": "bun fmt --no-script",
+    "fmt:check": "bun fmt --check --no-script",
+    "typecheck": "bun check --no-script",
+    "check": "bun check --no-script"
   },
   "dependencies": {
+    "@clerk/ui": "1.48.0",
     "@ui-sdk/core": "0.1.0-beta.26",
     "@ui-sdk/react": "0.1.0-beta.26",
     "class-variance-authority": "0.7.1",

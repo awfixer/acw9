@@ -130,7 +130,7 @@ const identify = dedupe(
   ({ cookies }: { cookies: ReadonlyRequestCookies }): Entities => {
     const userId = cookies.get("user-id")?.value
     return { user: userId ? { id: userId } : undefined }
-  }
+  },
 )
 
 export const myFlag = flag<boolean, Entities>({
@@ -213,7 +213,7 @@ export async function proxy(request: NextRequest) {
   const code = await precompute(marketingFlags)
   const nextUrl = new URL(
     `/${code}${request.nextUrl.pathname}${request.nextUrl.search}`,
-    request.url
+    request.url,
   )
   return NextResponse.rewrite(nextUrl, { request })
 }
@@ -337,7 +337,7 @@ const identify = dedupe(
   ({ cookies }: { cookies: ReadonlyRequestCookies }): Entities => {
     const userId = cookies.get("dashboard-user-id")?.value
     return { user: userId ? { id: userId } : undefined }
-  }
+  },
 )
 
 export const dashboardFlag = flag<boolean, Entities>({
@@ -376,7 +376,7 @@ import { getOrGenerateVisitorId } from "./get-or-generate-visitor-id"
 export async function marketingProxy(request: NextRequest) {
   const visitorId = await getOrGenerateVisitorId(
     request.cookies,
-    request.headers
+    request.headers,
   )
 
   const code = await precompute(marketingFlags)
@@ -388,7 +388,7 @@ export async function marketingProxy(request: NextRequest) {
         "Set-Cookie": `marketing-visitor-id=${visitorId}; Path=/`,
         "x-marketing-visitor-id": visitorId,
       },
-    }
+    },
   )
 }
 ```
@@ -404,7 +404,7 @@ const generateId = dedupe(async () => nanoid())
 
 export const getOrGenerateVisitorId = async (
   cookies: ReadonlyRequestCookies,
-  headers: ReadonlyHeaders
+  headers: ReadonlyHeaders,
 ) => {
   const cookieVisitorId = cookies.get("marketing-visitor-id")?.value
   if (cookieVisitorId) return cookieVisitorId
@@ -429,7 +429,7 @@ const identify = dedupe(
   }): Promise<Entities> => {
     const visitorId = await getOrGenerateVisitorId(cookies, headers)
     return { visitor: visitorId ? { id: visitorId } : undefined }
-  }
+  },
 )
 
 export const marketingAbTest = flag<boolean, Entities>({

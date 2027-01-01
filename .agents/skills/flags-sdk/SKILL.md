@@ -223,7 +223,7 @@ const identify = dedupe(
   ({ cookies }: { cookies: ReadonlyRequestCookies }): Entities => {
     const userId = cookies.get("user-id")?.value
     return { user: userId ? { id: userId } : undefined }
-  }
+  },
 )
 
 export const dashboardFlag = flag<boolean, Entities>({
