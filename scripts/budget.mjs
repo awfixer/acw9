@@ -34,8 +34,9 @@ const LIMITS = {
   maxJsFile: Number(process.env.BUDGET_JS_FILE || 256 * 1024),
   // Raw bytes of every client .css file. Measured 40,019 bytes before the
   // legal pages; the `/legal` and `/legal/privacy` CSS module brought it to
-  // 51,721 bytes. The Build shell + home CSS modules add 23,815 bytes
-  // (75,536 bytes total), so the ceiling is 78 KB.
+  // 51,721 bytes. The Build shell + home CSS modules add 23,815 bytes and the
+  // UMCP server list adds 636 bytes (76,172 bytes total), so the ceiling is
+  // 78 KB.
   totalCss: Number(process.env.BUDGET_CSS_TOTAL || 78 * 1024),
   // Everything else under .next/static (fonts, images, favicon...; baseline
   // ~168 KB; 231,435 bytes after adding OpenMono and the Build/provider/tool
