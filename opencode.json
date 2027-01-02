@@ -45,6 +45,18 @@
       "mcprs": {
         "type": "remote",
         "url": "https://rs.umcp.app/mcp"
+      },
+      "prisma": {
+        "type": "remote",
+        "url": "https://mcp.prisma.io/mcp"
+      },
+      "tailscale": {
+        "type": "local",
+        "command": ["tailscale-mcp-server"]
+      },
+      "mintlify": {
+        "type": "remote",
+        "url": "https://mcp.mintlify.com/mcp"
       }
     }
   }
