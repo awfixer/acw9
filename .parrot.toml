@@ -3,3 +3,5 @@
 fail_on = "findings"
 cache = true
 test_selection = true
+# Extracted projects are not part of the root Vitest suite.
+ignore_paths = ["bot/**", "workers/**", "Extensions/**"]

@@ -95,3 +95,9 @@ The `acw` CLI and TUI live in `cli/` as a standalone Cargo workspace (edition 20
   - `test/girl` is aliased to `test/girl.jpg`.
 - Environment files are gitignored and must stay out of git: `apps/web/.env.local` (Clerk/fingerprint variables). `cli/.env` was removed after its Tigris credentials were uploaded to the Vercel `acw-api` project; the CLI reads no local secret file. Never drop variables from `apps/web/.env.local` when reorganizing.
 - Verify from `cli/` with `cargo test --workspace` and `cargo check --workspace`.
+
+# Extracted bot and workers (not integrated)
+
+- `bot/` is the Elixir/Phoenix Kingdombot migrated from `../web/bot` (Fly.io app: Discord gateway, slash commands, bot API, gated status page). `workers/bot-edge/` is its Cloudflare interactions Worker (`discordbot.acw.rest`), `workers/install/` is the user-install OAuth + companion Worker (`install.acw.rest`), `workers/studio/` is the Sanity Studio assets Worker (`s.acw.rest`), and `Extensions/Discord/` is the Chromium companion extension. `bot/scripts/` holds the Discord Linked Roles setup script plus the `discord-role-migration.sql` and `app-logs-migration.sql` migrations.
+- The old Solid dash app (`../web/src`, including `dash.acw.rest` and `verify.acw.rest`) was intentionally not migrated. These extracted projects are not wired into the Bun/Turbo workspace, the Next.js app, or the root env; root fmt/lint ignore them via `bunfig.toml`. Each owns its toolchain: `cd bot && MIX_ENV=test mix precommit`; `cd workers/bot-edge && bun run check`; `cd workers/install && bun run typecheck`; `cd workers/studio && bun run typecheck`.
+- Bot CI and deploy live in `.github/workflows/bot-ci.yml` and `bot-deploy.yml` (path-scoped to `bot/**` and `workers/bot-edge/**`). Bot env templates are `bot/.env.example`, `workers/install/.env.example`, and `workers/bot-edge/.dev.vars.example`; never commit real values.

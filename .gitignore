@@ -36,6 +36,10 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+!**/.env.example
+.dev.vars*
+!**/.dev.vars.example
 
 # vercel
 .vercel
@@ -58,3 +62,10 @@ audit-results/
 
 # Rust build output (cli)
 cli/target/
+
+# Extracted bot/workers (each directory owns its toolchain and ignores)
+**/.wrangler
+workers/studio/.sanity/
+workers/studio/.cloudflare/
+bot/deps/
+bot/_build/

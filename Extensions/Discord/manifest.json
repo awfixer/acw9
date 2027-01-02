@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "ACW Discord Companion",
+  "version": "0.1.0",
+  "description": "ACW companion for Discord DM purges that require the signed-in browser session.",
+  "permissions": ["storage", "tabs", "scripting", "webRequest"],
+  "host_permissions": [
+    "https://discord.com/*",
+    "https://install.acw.rest/*"
+  ],
+  "externally_connectable": {
+    "matches": ["https://install.acw.rest/*"]
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ACW Discord Companion"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://discord.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

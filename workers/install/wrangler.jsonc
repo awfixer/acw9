@@ -1,0 +1,36 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "acw-install",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-16",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "destinations": ["betterstack-logs"],
+      "persist": false
+    },
+    "traces": {
+      "enabled": true,
+      "destinations": ["betterstack-traces"],
+      "head_sampling_rate": 0.2,
+      "persist": false
+    }
+  },
+  "routes": [
+    {
+      "pattern": "install.acw.rest",
+      "custom_domain": true
+    }
+  ],
+  "secrets": {
+    "required": [
+      "DISCORD_CLIENT_ID",
+      "DISCORD_CLIENT_SECRET",
+      "DATABASE_URL",
+      "AUTH_DATABASE_URL",
+      "DISCORD_OAUTH_TOKEN_KEY",
+      "INSTALL_COOKIE_SECRET"
+    ]
+  }
+}

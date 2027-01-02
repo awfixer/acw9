@@ -16,6 +16,9 @@ ignorePatterns = [
   ".parrot/",
   "audit-results/",
   "cli/target/",
+  "bot/",
+  "workers/",
+  "Extensions/",
   "pnpm-lock.yaml",
   ".pnpm-store/",
 ]
@@ -39,6 +42,9 @@ ignorePatterns = [
   ".parrot/**",
   "audit-results/**",
   "cli/target/**",
+  "bot/**",
+  "workers/**",
+  "Extensions/**",
 ]
 
 [lint.categories]
